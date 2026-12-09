@@ -1,6 +1,5 @@
 # Pi packages (extensions and their skills). Format: <source> as `pi install` takes it.
 # Installed by ./install.sh plugins.
-npm:@dietrichgebert/ponytail
 npm:@ff-labs/pi-fff
 npm:pi-context-view
 npm:@juicesharp/rpiv-ask-user-question
