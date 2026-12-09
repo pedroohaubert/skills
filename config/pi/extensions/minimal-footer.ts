@@ -1,4 +1,4 @@
-// Rodapé de uma linha (path (branch) · OptChat à esquerda, modelo · thinking à direita)
+// Rodapé de uma linha (path (branch) · status à esquerda, modelo · thinking à direita)
 // e startup sem avisos de collision de skill (o pi não tem setting para isso).
 import { homedir } from "node:os";
 import { InteractiveMode, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -37,8 +37,8 @@ export default function (pi: ExtensionAPI) {
 					const cwd = ctx.cwd.startsWith(home) ? `~${ctx.cwd.slice(home.length)}` : ctx.cwd;
 					const branch = footerData.getGitBranch();
 					const where = branch ? `${cwd} (${branch})` : cwd;
-					const optchat = footerData.getExtensionStatuses().get("optchat");
-					const left = theme.fg("dim", optchat ? `${where} · ${optchat}` : where);
+					const compact = footerData.getExtensionStatuses().get("pi-auto-compact");
+					const left = theme.fg("dim", compact ? `${where} · ${compact}` : where);
 					const right = theme.fg("dim", `${ctx.model?.id ?? ""} · ${pi.getThinkingLevel()}`);
 					const pad = " ".repeat(Math.max(1, width - visibleWidth(left) - visibleWidth(right)));
 					return [truncateToWidth(left + pad + right, width)];
